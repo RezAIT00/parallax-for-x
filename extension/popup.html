@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Parallax for X</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="core.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h9m5 0h4M3 17h4m5 0h9"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 9A8.5 8.5 0 1 0 20 15M20 4v5h-5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="report-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 16v-4m4 4V8m4 8v-6"/></symbol>
+    <symbol id="views" viewBox="0 0 24 24"><path d="M4 20V9m5 11V3m5 17v-7m5 7V6" stroke-width="2.3"/></symbol>
+    <symbol id="reply" viewBox="0 0 24 24"><path d="M11 4h2a8 8 0 0 1 3 15l-5 3v-2a8 8 0 0 1 0-16Z"/></symbol>
+    <symbol id="repost" viewBox="0 0 24 24"><path d="m1 8 4-4 4 4M5 5v11q0 3 3 3h5m10-3-4 4-4-4m4 3V8q0-3-3-3h-5"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C-9 7 8-2 12 7c4-9 21 0 0 14Z"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-5Z"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v1"/></symbol>
+    <symbol id="wave" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header id="top">
+    <img src="icons/48.png" width="30" height="30" alt="">
+    <h1>Parallax <span id="suffix">for X</span><a id="account" target="_blank" rel="noopener" hidden></a></h1>
+    <a class="icon" id="report" href="report.html" target="_blank" rel="noopener" title="Compare posts in a new tab" aria-label="Open comparison report" hidden><svg><use href="#report-icon"/></svg></a>
+    <button class="icon" id="sync" aria-label="Refresh" title="Refresh" hidden><svg><use href="#refresh"/></svg></button>
+    <button class="icon" id="settings-toggle" aria-label="Settings" title="Settings" disabled><svg><use href="#sliders"/></svg></button>
+  </header>
+  <main id="home" hidden>
+    <label class="switch-row">
+      <span><strong>View counts</strong><small id="views-description"></small></span>
+      <input type="checkbox" role="switch" id="show-views" aria-label="Show view counts">
+    </label>
+    <div id="preview" aria-label="Example of a post on X">
+      <div class="mock-post" aria-hidden="true">
+        <div class="mock-avatar"></div>
+        <div class="mock-lines"><i></i><i></i><i></i></div>
+        <span class="caption">Preview</span>
+        <div class="mock-actions">
+          <svg><use href="#reply"/></svg><svg><use href="#repost"/></svg><svg><use href="#heart"/></svg>
+          <span id="example-count"><svg><use href="#views"/></svg>12.4K</span>
+          <svg><use href="#save"/></svg><svg><use href="#share"/></svg>
+        </div>
+      </div>
+    </div>
+    <section class="invite">
+      <h2><svg><use href="#wave"/></svg>Personal analytics</h2>
+      <p>Track views per hour, engagement and 24-hour estimates for your posts. Parallax saves your handle, post text and readings in this browser.</p>
+      <button class="primary" id="enable-analytics">Enable analytics <svg><use href="#arrow"/></svg></button>
+    </section>
+    <footer><span><svg><use href="#lock"/></svg> Local history only</span><a href="https://x.com/home" target="_blank" rel="noopener">Open X <svg><use href="#external"/></svg></a></footer>
+  </main>
+
+  <main id="dashboard" hidden>
+    <section id="empty" hidden>
+      <svg><use href="#wave"/></svg>
+      <h2 id="empty-title"></h2>
+      <p id="empty-copy"></p>
+      <a class="primary" id="open-profile" href="https://x.com/home" target="_blank" rel="noopener">Open X <svg><use href="#external"/></svg></a>
+      <button class="plain" id="enter-handle">Enter a handle</button>
+    </section>
+    <section id="focus" hidden>
+      <div class="summary">
+        <div title="Combined current pace across posts with recent readings"><span>Live views/hr</span><strong id="sum-rate"></strong></div>
+        <div title="Total views on posts published in the past 24 hours"><span>New posts · 24h</span><strong id="sum-views"></strong></div>
+        <div id="surge-info"><span>Surging</span><strong id="sum-surging"></strong></div>
+      </div>
+      <div class="selector">
+        <button id="select-post" aria-label="Select post" aria-haspopup="dialog">
+          <span><span id="focus-age"></span><strong id="post-title" dir="auto"></strong></span>
+          <svg><use href="#down"/></svg>
+        </button>
+        <a class="icon" id="x-chart" target="_blank" rel="noopener" title="Open X's chart for this post. Parallax copies its history." aria-label="Open X analytics for this post"><svg><use href="#wave"/></svg></a>
+        <a class="icon" id="focus-link" target="_blank" rel="noopener" title="Open post on X" aria-label="Open post on X"><svg><use href="#external"/></svg></a>
+      </div>
+      <div class="hero">
+        <div class="heading">
+          <div><span id="signal"></span><span id="trend"></span></div>
+          <div class="segmented" role="group" aria-label="Chart metric">
+            <button data-chart="pace" aria-pressed="true">Pace</button>
+            <button data-chart="views" aria-pressed="false">Views</button>
+          </div>
+        </div>
+        <div class="readout"><strong id="pace"></strong><span id="unit"></span></div>
+        <p id="pace-note"></p>
+        <div id="plot">
+          <canvas id="chart" role="img"></canvas>
+          <span id="chart-tip" hidden></span>
+          <span id="chart-guide" hidden></span>
+          <p id="chart-placeholder" hidden></p>
+        </div>
+      </div>
+      <section class="details">
+        <div class="tabs" role="group" aria-label="Post metrics">
+          <button data-panel="overview" aria-pressed="true">Overview</button>
+          <button data-panel="growth" aria-pressed="false">Growth</button>
+          <button data-panel="engagement" aria-pressed="false">Engagement</button>
+        </div>
+        <dl id="stats"></dl>
+      </section>
+    </section>
+    <footer class="tracking">
+      <div><span id="mode"></span><button class="plain" id="open-monitor" hidden>Tracking tab <svg><use href="#external"/></svg></button><small id="last-sample"></small></div>
+      <button id="toggle-monitor" disabled>Start tracking</button>
+    </footer>
+  </main>
+
+  <dialog id="picker" aria-labelledby="posts-title">
+    <div class="subhead">
+      <h2 id="posts-title">Posts <span id="post-count"></span></h2>
+      <button class="icon" id="close-picker" aria-label="Close post list"><svg><use href="#close"/></svg></button>
+    </div>
+    <div class="filters">
+      <input type="search" id="search" aria-label="Find a post" placeholder="Find a post" autocomplete="off">
+      <select id="sort" aria-label="Sort posts"><option value="now">Fastest</option><option value="views">Most views</option><option value="new">Newest</option></select>
+    </div>
+    <div id="posts"></div>
+  </dialog>
+
+  <form id="settings" hidden>
+    <div class="subhead">
+      <button type="button" class="icon" id="back" aria-label="Back without saving" title="Back without saving"><svg><use href="#arrow"/></svg></button>
+      <h2>Settings</h2><small>v3.1.0</small>
+    </div>
+    <div class="options">
+      <label class="switch-row">Show missing view counts<input type="checkbox" role="switch" name="showViews"></label>
+      <label class="switch-row"><strong>Personal analytics</strong><input type="checkbox" role="switch" name="analytics"></label>
+      <p id="analytics-note">Saves your handle, post text and readings locally. Turning this off pauses tracking and keeps existing history.</p>
+      <fieldset id="advanced">
+        <div class="fields">
+          <label>X handle<input name="handle" maxlength="16" placeholder="Auto-detect" autocomplete="off" spellcheck="false"></label>
+          <label>Check every<select name="interval"><option value="2">2 min</option><option value="5">5 min</option><option value="10">10 min</option></select></label>
+          <label>Surge · views/hr<input name="breakout" type="number" min="100" max="100000000" step="1" required></label>
+        </div>
+        <h3>On your X posts</h3>
+        <label class="switch-row">Views per hour<input type="checkbox" role="switch" name="showPace"></label>
+        <label class="switch-row" title="Likes, replies, reposts, quotes and bookmarks divided by views">Engagement rate<input type="checkbox" role="switch" name="showEngagement"></label>
+        <h3>In the dashboard</h3>
+        <label class="switch-row">24-hour forecast<input type="checkbox" role="switch" name="showForecast"></label>
+        <label class="switch-row">Engagement breakdown<input type="checkbox" role="switch" name="showInteractions"></label>
+      </fieldset>
+      <div class="data">
+        <span>Local history <small id="history-count"></small></span>
+        <button type="button" class="plain" id="export">Export JSON</button>
+        <button type="button" class="plain danger" id="clear">Clear history</button>
+      </div>
+    </div>
+    <div class="form-actions"><button type="submit" class="primary">Save settings</button></div>
+  </form>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Clear all local history?</h2>
+    <p>This pauses tracking and permanently deletes saved posts and readings for every account. Settings stay the same.</p>
+    <div><button id="cancel-clear" autofocus>Cancel</button><button id="confirm-clear" class="danger">Clear history</button></div>
+  </dialog>
+  <p id="message" role="status" hidden></p>
+</body>
+</html>

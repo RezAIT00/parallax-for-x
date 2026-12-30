@@ -1,0 +1,101 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Post comparison · Parallax for X</title>
+    <link rel="icon" href="icons/48.png" />
+    <link rel="stylesheet" href="report.css" />
+    <script defer src="report.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <img src="icons/48.png" width="26" height="26" alt="" />Parallax <span>for X</span
+        ><a id="account" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </header>
+    <main>
+      <section class="heading">
+        <h1>Post comparison</h1>
+        <div class="controls">
+          <select id="range" aria-label="Publication period">
+            <option value="0">All saved posts</option>
+            <option value="1">Past 24 hours</option>
+            <option value="7">Past 7 days</option>
+            <option value="30">Past 30 days</option>
+          </select>
+          <button id="export">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
+            >Export CSV
+          </button>
+        </div>
+      </section>
+      <p id="notice" role="status"></p>
+      <div id="results" hidden>
+        <section id="summary" aria-label="Filtered posts"></section>
+        <section class="graph">
+          <div class="bar">
+            <h2>Views since posting</h2>
+            <select id="window" aria-label="Hours since publication">
+              <option value="0">Full history</option>
+              <option value="1">First hour</option>
+              <option value="6">First 6 hours</option>
+              <option value="24">First 24 hours</option>
+              <option value="168">First week</option>
+            </select>
+          </div>
+          <div id="plot">
+            <canvas
+              aria-label="View totals by post age. Use arrow keys to step through recorded values."
+              tabindex="0"
+            ></canvas>
+            <div id="tip" hidden></div>
+            <span id="missing" hidden>No readings in this time window</span>
+          </div>
+          <div id="legend"></div>
+        </section>
+        <div class="bar">
+          <div>
+            <h2 id="count"></h2>
+            <span id="hint">Select up to three posts to compare.</span>
+          </div>
+          <div class="controls">
+            <input type="search" id="search" aria-label="Filter by post text" placeholder="Find a post" />
+            <button id="customize">Columns</button>
+          </div>
+        </div>
+        <dialog id="choose" aria-labelledby="choose-title">
+          <h2 id="choose-title">Report columns</h2>
+          <p>Choose which metrics appear in the table and CSV.</p>
+          <div id="choices"></div>
+          <form method="dialog" class="bar">
+            <button id="reset" type="button">Reset defaults</button>
+            <button>Done</button>
+          </form>
+        </dialog>
+        <div class="table">
+          <table>
+            <thead>
+              <tr id="columns"></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="note">
+          Totals use the latest saved reading for each post. The graph connects observed readings only. A
+          dash means there isn't enough data. All times are local.
+        </p>
+      </div>
+    </main>
+  </body>
+</html>
